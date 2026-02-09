@@ -1,0 +1,17 @@
+{
+  "name": "mongo-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "push": "git push",
+    "pushgit": "node pushgit.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongodb": "^6.12.0"
+  }
+}

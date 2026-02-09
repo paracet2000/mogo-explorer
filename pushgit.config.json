@@ -1,0 +1,4 @@
+{
+  "localBaseUrl": "http://localhost:3000",
+  "prodBaseUrl": "https://scheduler-myxy.onrender.com"
+}

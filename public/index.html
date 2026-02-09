@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>MongoDB Explorer</h1>
+        <p class="subtitle">Fast CRUD UI for a single Atlas database</p>
+      </div>
+      <div class="status" id="status">Ready</div>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <div class="field">
+          <label for="dbInput">Database</label>
+          <input id="dbInput" type="text" placeholder="database name" />
+          <small>Overrides database name from .env</small>
+        </div>
+        <div class="field">
+          <label for="collectionSelect">Collection</label>
+          <select id="collectionSelect"></select>
+          <div class="inline-actions">
+            <button id="refreshCollections" class="ghost">Refresh</button>
+            <button id="loadDocs" class="primary">Load Docs</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="limitInput">Page / Limit</label>
+          <div class="inline">
+            <input id="pageInput" type="number" min="1" value="1" />
+            <input id="limitInput" type="number" min="1" max="200" value="20" />
+          </div>
+          <small>Use filter/sort JSON to narrow results</small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="filterInput">Filter (JSON)</label>
+          <textarea id="filterInput" rows="3" placeholder='{"status":"active"}'></textarea>
+        </div>
+        <div class="field">
+          <label for="sortInput">Sort (JSON)</label>
+          <textarea id="sortInput" rows="3" placeholder='{"createdAt":-1}'></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Documents</h2>
+          <div class="hint" id="docMeta">0 items</div>
+        </div>
+        <div id="docsList" class="docs"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Create</h2>
+        </div>
+        <textarea id="createInput" rows="10" placeholder='{"name":"New item"}'></textarea>
+        <button id="createBtn" class="primary full">Insert Document</button>
+
+        <div class="divider"></div>
+
+        <div class="panel-header">
+          <h2>Update</h2>
+          <div class="hint" id="selectedDoc">No document selected</div>
+        </div>
+        <textarea id="updateInput" rows="10" placeholder='{"name":"Updated"}'></textarea>
+        <button id="updateBtn" class="ghost full">Update Document</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
